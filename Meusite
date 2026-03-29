@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Animes Pro</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0b0b0b;
+      color: white;
+    }
+
+    header {
+      background: black;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+      color: red;
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .player {
+      width: 95%;
+      margin: auto;
+    }
+
+    iframe {
+      width: 100%;
+      height: 250px;
+      border-radius: 10px;
+    }
+
+    .episodes {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px;
+    }
+
+    .ep {
+      background: #1a1a1a;
+      padding: 10px;
+      margin-right: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .catalogo {
+      padding: 10px;
+    }
+
+    .anime {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .anime img {
+      width: 120px;
+      border-radius: 10px;
+    }
+
+    button {
+      margin-top: 5px;
+      padding: 5px;
+      border: none;
+      border-radius: 5px;
+      background: red;
+      color: white;
+      cursor: pointer;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>🎬 Animes Pro</header>
+
+<center>
+  <input type="text" id="pesquisa" placeholder="Pesquisar anime..." onkeyup="buscar()">
+</center>
+
+<div class="player">
+  <iframe id="player" src=""></iframe>
+</div>
+
+<div class="episodes" id="episodios"></div>
+
+<div class="catalogo" id="catalogo"></div>
+
+<script>
+  const dados = [
+    {
+      nome: "Naruto",
+      img: "https://i.imgur.com/8Km9tLL.jpg",
+      eps: [
+        "https://www.youtube.com/embed/d6kBeJjTGnY",
+        "https://www.youtube.com/embed/S8_YwFLCh4U"
+      ]
+    },
+    {
+      nome: "One Piece",
+      img: "https://i.imgur.com/2yaf2wb.jpg",
+      eps: [
+        "https://www.youtube.com/embed/MGRm4IzK1SQ"
+      ]
+    }
+  ];
+
+  function carregar() {
+    let html = "";
+    dados.forEach((a, i) => {
+      html += `
+        <div class="anime">
+          <img src="${a.img}" onclick="abrir(${i})">
+          <p>${a.nome}</p>
+          <button onclick="favoritar('${a.nome}')">⭐ Favoritar</button>
+        </div>
+      `;
+    });
+    document.getElementById("catalogo").innerHTML = html;
+  }
+
+  function abrir(i) {
+    let anime = dados[i];
+    mostrarEps(anime.eps);
+    trocar(anime.eps[0]);
+  }
+
+  function mostrarEps(lista) {
+    let html = "";
+    lista.forEach((v, i) => {
+      html += `<div class="ep" onclick="trocar('${v}')">Ep ${i+1}</div>`;
+    });
+    document.getElementById("episodios").innerHTML = html;
+  }
+
+  function trocar(link) {
+    document.getElementById("player").src = link;
+  }
+
+  function buscar() {
+    let texto = document.getElementById("pesquisa").value.toLowerCase();
+    let filtrado = dados.filter(a => a.nome.toLowerCase().includes(texto));
+    let html = "";
+    filtrado.forEach((a, i) => {
+      html += `
+        <div class="anime">
+          <img src="${a.img}" onclick="abrir(${i})">
+          <p>${a.nome}</p>
+        </div>
+      `;
+    });
+    document.getElementById("catalogo").innerHTML = html;
+  }
+
+  function favoritar(nome) {
+    localStorage.setItem("fav", nome);
+    alert("Favoritado: " + nome);
+  }
+
+  carregar();
+</script>
+
+</body>
+</html>
